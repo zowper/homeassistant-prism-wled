@@ -1,0 +1,45 @@
+# Describes the services for the Prism WLED integration.
+# These definitions are used by Home Assistant to generate UI for calling services.
+
+apply_preset:
+  name: "Apply Preset"
+  description: "Applies a saved WLED preset to the device."
+  fields:
+    preset_name:
+      name: "Preset Name"
+      description: "The name of the preset to apply."
+      required: true
+      example: "Evening Relax"
+      selector:
+        text:
+
+save_preset:
+  name: "Save Preset"
+  description: "Saves a new WLED preset or overwrites an existing one."
+  fields:
+    preset_name:
+      name: "Preset Name"
+      description: "The unique name for the preset."
+      required: true
+      example: "Movie Time"
+      selector:
+        text:
+    preset_json:
+      name: "Preset JSON"
+      description: "The full JSON API string for the WLED preset. e.g., {\"seg\":[{\"col\":[[255,0,0]]}]}"
+      required: true
+      example: '{"on":true, "bri":128, "seg":[{"id":0,"fx":43,"sx":128,"ix":128,"pal":0}]}'
+      selector:
+        text:
+
+delete_preset:
+  name: "Delete Preset"
+  description: "Deletes a saved WLED preset from storage."
+  fields:
+    preset_name:
+      name: "Preset Name"
+      description: "The name of the preset to delete."
+      required: true
+      example: "Old Preset"
+      selector:
+        text:
