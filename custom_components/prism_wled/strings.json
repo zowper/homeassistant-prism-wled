@@ -1,0 +1,80 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to your WLED Device",
+        "description": "Enter the IP address or hostname of your WLED device to get started.",
+        "data": {
+          "host": "WLED Hostname or IP Address"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect. Please check the hostname and ensure the WLED device is online.",
+      "invalid_auth": "Authentication failed. This is a placeholder as WLED doesn't typically use auth, but it's good practice to have.",
+      "unknown": "An unexpected error occurred. Please check the logs for more details."
+    },
+    "abort": {
+      "already_configured": "This WLED device is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Prism WLED Options",
+        "description": "This is a placeholder for future options. You could allow users to configure polling intervals or other settings here.",
+        "data": {
+          "polling_interval": "Polling Interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_applied_preset": {
+        "name": "Last Applied Preset"
+      }
+    },
+    "select": {
+      "presets": {
+        "name": "WLED Presets"
+      }
+    }
+  },
+  "services": {
+    "apply_preset": {
+      "name": "Apply Preset",
+      "description": "Applies a saved WLED preset.",
+      "fields": {
+        "preset_name": {
+          "name": "Preset Name",
+          "description": "The name of the preset to apply."
+        }
+      }
+    },
+    "save_preset": {
+      "name": "Save Preset",
+      "description": "Saves a new WLED preset or overwrites an existing one.",
+      "fields": {
+        "preset_name": {
+          "name": "Preset Name",
+          "description": "The unique name for the preset."
+        },
+        "preset_json": {
+          "name": "Preset JSON",
+          "description": "The full JSON API string for the WLED preset."
+        }
+      }
+    },
+    "delete_preset": {
+      "name": "Delete Preset",
+      "description": "Deletes a saved WLED preset.",
+      "fields": {
+        "preset_name": {
+          "name": "Preset Name",
+          "description": "The name of the preset to delete."
+        }
+      }
+    }
+  }
+}
